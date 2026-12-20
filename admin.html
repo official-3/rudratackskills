@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>Admin – Rudratack Skills</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f6fb;color:#16192c}.w{max-width:900px;margin:auto;padding:16px}input,select,button{width:100%;padding:11px;margin:5px 0;border:1px solid #ccd;border-radius:8px;font:inherit;box-sizing:border-box}button{background:#5b3df5;color:#fff;border:0;font-weight:600;cursor:pointer}button.g{background:#888}button.r{background:#d33}
+.card{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid #e3e6f0;text-align:left;white-space:nowrap}#m{color:#c00;font-weight:600}
+</style></head><body><div class="w"><h2>🎓 Rudratack Skills – Admin Panel</h2><div id="m"></div>
+<div class="card" id="lg"><h3>Admin Login</h3><input id="ae" type="email" placeholder="Admin Email"><input id="ap" type="password" placeholder="Password"><button id="lb">Login</button></div>
+<div id="ad" hidden><div class="card"><h3 id="ft">Naya Student Jodein</h3><div class="row"><input id="roll" placeholder="Roll No. (RS1005)"><input id="name" placeholder="Student ka Naam"><input id="mobile" placeholder="Mobile (10 digit)" inputmode="numeric"><input id="email" placeholder="Email (optional)"></div>
+<select id="course"><option>Basic Computer Course</option><option>Typing (Hindi/English)</option><option>Data Entry</option><option>MS Office</option><option>Spoken English</option><option>Advanced Excel</option><option>Normal Tally (7.2, 9.0)</option><option>DTP</option><option>Hardware</option><option>Web Designing</option><option>Tally with GST</option><option>Programming Basics</option><option>DCA</option><option>Professional Accounting</option><option>ADCA</option></select><div class="row"><input id="duration" placeholder="Duration (3 Months)"><input id="grade" placeholder="Grade (A+)"><input id="cdate" placeholder="Certificate Date (15 June 2027)"><input id="fees" placeholder="Fees (₹800 / month)"></div><input id="fst" placeholder="Fees Status (Dec 2027 tak jama)">
+<label>Certificate file (PDF ya photo, optional)</label><input id="file" type="file" accept="application/pdf,image/*"><button id="sv">Save Karein</button><button class="g" id="cl">Form Saaf Karein</button></div>
+<div class="card"><h3>Sab Students</h3><div class="t"><table id="tb"></table></div></div><button class="g" id="lo">Logout</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},sb=(SB.url&&window.supabase)?supabase.createClient(SB.url,SB.key):null,F=['roll','name','mobile','email','course','duration','grade','cdate','fees','fst'],K={cdate:'cert_date',fst:'fee_status'},cp=null,rows=[];
+function m(t){$('m').textContent=t||''}
+if(!sb)m('config.js mein Supabase URL aur key daalni baaki hai.');
+function ui(on){$('lg').hidden=on;$('ad').hidden=!on;if(on)load()}
+$('lb').onclick=async function(){m();var r=await sb.auth.signInWithPassword({email:$('ae').value.trim(),password:$('ap').value});if(r.error)return m('Login galat hai.');ui(true)};
+$('lo').onclick=async function(){await sb.auth.signOut();ui(false)};
+function norm(){var mo=$('mobile').value.replace(/\D/g,'').slice(-10);return mo}
+async function load(){var r=await sb.from('students').select('*').order('created_at',{ascending:false});if(r.error)return m('Data nahi aaya: '+r.error.message);rows=r.data;
+var t=$('tb');t.innerHTML='<tr><th>Roll</th><th>Naam</th><th>Mobile</th><th>Course</th><th>Cert</th><th></th></tr>';
+rows.forEach(function(s,i){var tr=t.insertRow();[s.roll,s.name,s.mobile,s.course,s.cert_path?'✔':'-'].forEach(function(v){tr.insertCell().textContent=v||''});var c=tr.insertCell();var e=document.createElement('button');e.textContent='Edit';e.style.width='auto';e.onclick=function(){edit(i)};var d=document.createElement('button');d.textContent='Delete';d.className='r';d.style.width='auto';d.style.marginLeft='6px';d.onclick=function(){del(i)};c.append(e,d)})}
+function edit(i){var s=rows[i];cp=s.cert_path;F.forEach(function(f){$(f).value=s[K[f]||f]||''});$('roll').readOnly=true;$('ft').textContent='Edit: '+s.roll;scrollTo(0,0)}
+$('cl').onclick=function(){F.forEach(function(f){$(f).value=''});$('file').value='';cp=null;$('roll').readOnly=false;$('ft').textContent='Naya Student Jodein';$('course').selectedIndex=0}
+async function del(i){var s=rows[i];if(!confirm(s.name+' ko hatana hai?'))return;var r=await sb.from('students').delete().eq('id',s.id);if(r.error)m(r.error.message);else load()}
+$('sv').onclick=async function(){m();var roll=$('roll').value.trim().toUpperCase(),nm=$('name').value.trim();if(!roll||!nm)return m('Roll No. aur Naam zaroori hain.');
+var f=$('file').files[0],path=cp;
+if(f){var ext=(f.name.split('.').pop()||'pdf').toLowerCase().replace(/[^a-z0-9]/g,'');path=roll+'-'+Date.now()+'.'+ext;var u=await sb.storage.from('certificates').upload(path,f);if(u.error)return m('File upload nahi hui: '+u.error.message)}
+var row={roll:roll,name:nm,mobile:norm()||null,email:$('email').value.trim().toLowerCase()||null,course:$('course').value,duration:$('duration').value.trim(),grade:$('grade').value.trim(),cert_date:$('cdate').value.trim(),fees:$('fees').value.trim(),fee_status:$('fst').value.trim(),cert_path:path};
+var r=await sb.from('students').upsert(row,{onConflict:'roll'});if(r.error)return m('Save nahi hua: '+r.error.message);$('cl').click();load();m('')}
+if(sb)sb.auth.getSession().then(function(r){if(r.data.session)ui(true)});
+</script></body></html>
