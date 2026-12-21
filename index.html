@@ -52,22 +52,25 @@ footer{background:#14163a;color:#c9cdf0;padding:30px 0;text-align:center;font-si
 section{padding:36px 0}.hero{padding:34px 0}}
 #gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,#0e1020,#2a1f7a 60%,#5b3df5);color:#fff;overflow:auto}#gate[hidden],#gate form[hidden]{display:none}#gate #gc{letter-spacing:8px;font-size:20px}#gate #gd{color:#ffd54a;font-size:13px;margin-top:6px}
 #gate .gi{width:100%;max-width:380px;text-align:center}#gate h1{margin:6px 0 2px;font-size:28px}#gate p{margin:0 0 20px;color:#c9cdf0}#gate form{display:grid;gap:12px}#gate input{border:0;text-align:center;font-size:16px}#gate .btn{background:#ff7a1a;font-size:16px;padding:13px}#gate #ge{color:#ffb4a8;margin-top:10px;min-height:20px;font-size:14px}#gate a{display:inline-block;margin-top:18px;color:#c9cdf0;font-size:14px;text-decoration:underline}
+#ld{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(160deg,#0e1020,#2a1f7a 60%,#5b3df5);color:#fff;transition:opacity .5s}#ld.out{opacity:0;pointer-events:none}#ld p{margin:14px 0 0;color:#c9cdf0;letter-spacing:1px}
+.sp{width:42px;height:42px;margin:22px auto 0;border:4px solid #ffffff33;border-top-color:#ff7a1a;border-radius:50%;animation:spn 0.9s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sp{animation-duration:3s}}
 </style>
 </head>
 <body>
-<div id="gate"><div class="gi"><span class="lg" style="width:130px;height:130px;display:block;margin:0 auto 10px"></span><h1>Rudratack Skills</h1><p>Computer Coaching Institute</p>
-<form id="gf"><input id="gn" placeholder="Student ka Naam" required autocomplete="name"><input id="gi" placeholder="Mobile Number ya Email ID" required autocomplete="username"><button class="btn" type="submit">Login Karein</button></form><div id="ge"></div>
-</div></div>
+<div id="ld"><div style="text-align:center"><span class="lg" style="width:130px;height:130px;display:block;margin:auto"></span><h2 style="margin:14px 0 0;color:#fff">Rudratack Skills</h2><div class="sp"></div><p>Loading...</p></div></div>
+<script>(function(){var l=document.getElementById("ld");function h(){if(!l)return;l.classList.add("out");var x=l;l=null;setTimeout(function(){x.remove()},600)}window.addEventListener("load",function(){setTimeout(h,1300)});setTimeout(h,4000)})();</script>
+
 
 <nav><div class="w"><a class="logo" href="#top" style="display:flex;align-items:center;gap:8px"><span class="lg" style="width:40px;height:40px"></span><span>Rudratack <b>Skills</b></span></a>
-<div class="links"><a href="#about">About</a><a href="#courses">Courses</a><a href="#batches">Batches</a><a href="#login">Login</a><a href="#certificate">Certificate</a><a href="#faculty">Director</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-<span style="display:flex;gap:6px"><a class="btn o" style="padding:9px 14px" href="#login">👤 Login</a><a class="btn" style="padding:9px 14px" href="#admission">Admission</a></span></div></nav>
+<div class="links"><a href="#about">About</a><a href="#courses">Courses</a><a href="#batches">Batches</a><a href="#certificate">Certificate</a><a href="#faculty">Director</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<span style="display:flex;gap:6px"><a class="btn" style="padding:9px 14px" href="#admission">Admission</a></span></div></nav>
 
 <header class="hero" id="top"><div class="w">
 <span class="lg" role="img" aria-label="Rudratack Skills logo" style="width:150px;height:150px;display:block;margin-bottom:14px"></span><span class="tag">Admissions Open 2027</span>
 <h1>Computer Seekho, <span>Career Banao</span></h1>
 <p>Basic, DTP, Hardware, Tally, Accounting, DCA aur ADCA – practical training ke saath job-ready skills.</p>
-<p><a class="btn" href="#admission">Free Demo Class Book Karein</a> <a class="btn o" href="#courses">Courses Dekhein</a> <a class="btn o" href="#login">👤 Student Login</a></p>
+<p><a class="btn" href="#admission">Free Demo Class Book Karein</a> <a class="btn o" href="#courses">Courses Dekhein</a></p>
 <div class="stats"><div class="stat"><b>500+</b><small>Students</small></div><div class="stat"><b>15</b><small>Courses</small></div><div class="stat"><b>100%</b><small>Practical Training</small></div><div class="stat"><b>1:1</b><small>Student–Computer</small></div></div>
 </div></header>
 
@@ -89,8 +92,6 @@ section{padding:36px 0}.hero{padding:34px 0}}
 
 <section class="alt" id="results"><div class="w"><h2>Students ki Baat</h2><p class="sub">Hamare students ki safalta</p><div class="g"><div class="c"><p>“Tally aur GST seekhkar mujhe ek dukaan mein accountant ki job mil gayi.”</p><b>— Ravi, Tally Student</b></div><div class="c"><p>“DCA karke computer par kaam karna aasan ho gaya.”</p><b>— Pooja, DCA Student</b></div><div class="c"><p>“ADCA ke baad main ab khud ka cyber cafe chala raha hoon.”</p><b>— Sandeep, ADCA</b></div></div></div></section>
 
-<section id="login"><div class="w"><h2>Student Login</h2><p class="sub">Login ke baad aapki jaankari yahan dikhegi</p>
-<form id="lf" class="cf" style="display:none"><input id="lr" placeholder="Mobile Number ya Email ID" required autocomplete="username" style="text-transform:none"><button class="btn" type="submit">Login</button></form><div id="lo"><p class="sub">Pehle login karein</p></div></div></section>
 <section class="alt" id="certificate"><div class="w"><h2>Certificate Dekhein</h2><p class="sub">Apna Roll Number likhein aur certificate dekhein</p>
 <form class="cf" id="cv"><input id="rn" placeholder="Roll No. (jaise RS1001)" required><button class="btn" type="submit">Dekhein</button></form><div id="cr"></div></div></section>
 <section id="admission"><div class="w"><h2>Admission / Demo Class</h2><p class="sub">Form bharein, hum aapko WhatsApp par contact karenge</p>
@@ -111,7 +112,7 @@ section{padding:36px 0}.hero{padding:34px 0}}
 <div class="c"><div class="ic">🕒</div><h3>Office Time</h3><p>Mon–Sat: 8:00 AM – 5:00 PM</p></div></div></div></section>
 
 <footer><div class="w"><span class="lg" style="width:84px;height:84px"></span><br>© 2027 Rudratack Skills. All rights reserved.<br>Instagram • YouTube • Facebook</div></footer>
-<div id="bt"><a href="#top" data-s="top"><i>🏠</i>Home</a><a href="#courses" data-s="courses"><i>📚</i>Courses</a><a href="#certificate" data-s="certificate"><i>🎓</i>Certificate</a><a href="#login" data-s="login"><i>👤</i>Login</a><a href="#contact" data-s="contact"><i>📞</i>Contact</a></div>
+<div id="bt"><a href="#top" data-s="top"><i>🏠</i>Home</a><a href="#courses" data-s="courses"><i>📚</i>Courses</a><a href="#certificate" data-s="certificate"><i>🎓</i>Certificate</a><a href="#admission" data-s="admission"><i>📝</i>Admission</a><a href="#contact" data-s="contact"><i>📞</i>Contact</a></div>
 <a class="wa" href="https://wa.me/919690606130">💬 WhatsApp</a>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
@@ -131,27 +132,10 @@ if(!sb){o.innerHTML='<p class="bad">App abhi set nahi hui (config.js).</p>';retu
 var r=await sb.rpc('cert_lookup',{p_roll:v});
 if(r.error||!r.data||!r.data.length){o.innerHTML='<p class="bad"></p>';o.firstChild.textContent='Roll No. "'+v+'" nahi mila. Kripya sahi roll number daalein.';return}
 o.innerHTML=certHTML(r.data[0])});
-var g=document.getElementById('gate'),K='rs_user3';
-function gt(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
-function sv(v){try{if(v)localStorage.setItem(K,JSON.stringify(v));else localStorage.removeItem(K)}catch(e){}}
-function hide(){g.hidden=true;document.body.style.overflow=''}
-function show(){g.hidden=false;document.body.style.overflow='hidden';document.getElementById('ge').textContent='';document.getElementById('gi').value='';document.getElementById('gn').value=''}
-async function who(n,i){if(!sb)return null;var r=await sb.rpc('student_login',{p_name:n,p_id:i});return(!r.error&&r.data&&r.data.length)?r.data[0]:null}
-function profile(s){var o=document.getElementById('lo');o.innerHTML='<div class="c" style="max-width:520px;margin:auto"><h3>Namaste, <span id="un"></span> 👋</h3><p>Roll No: <b id="ur"></b></p><p>Course: <b id="uc"></b></p><p>Fees: <b id="uf"></b> &nbsp;|&nbsp; Status: <b class="ok" id="us"></b></p><p style="margin-top:12px"><button class="btn" id="vc" type="button">🎓 Mera Certificate Dekhein</button> <button class="btn o" id="lo2" type="button">Logout</button></p></div>';
-document.getElementById('un').textContent=s.name;document.getElementById('ur').textContent=s.roll;document.getElementById('uc').textContent=(s.course||'-')+(s.duration?' ('+s.duration+')':'');document.getElementById('uf').textContent=s.fees||'-';document.getElementById('us').textContent=s.fee_status||'-';
-document.getElementById('vc').onclick=function(){document.getElementById('rn').value=s.roll;document.getElementById('cv').requestSubmit();document.getElementById('certificate').scrollIntoView()}}
-document.body.style.overflow='hidden';
-document.getElementById('gf').addEventListener('submit',async function(e){e.preventDefault();var er=document.getElementById('ge');
-if(!sb){er.textContent='App abhi set nahi hui (config.js bharein).';return}
-var n=document.getElementById('gn').value,i=pid(document.getElementById('gi').value),s=await who(n,i);
-if(!s){er.textContent='Naam aur Mobile / Email match nahi hue.';return}
-sv({n:n,i:i});profile(s);hide()});
-document.addEventListener('click',function(e){if(e.target&&e.target.id==='lo2'){sv(null);document.getElementById('lo').innerHTML='<p class="sub">Pehle login karein</p>';show()}});
-(async function(){var u=gt();if(u){var s=await who(u.n,u.i);if(s){profile(s);hide()}else sv(null)}})();
 </script>
 <div id="lgx" hidden><span class="lg" style="width:90px;height:90px"></span></div>
 <script>
-(function(){var T=document.querySelectorAll('#bt a'),ids=['top','courses','certificate','login','contact'];
+(function(){var T=document.querySelectorAll('#bt a'),ids=['top','courses','certificate','admission','contact'];
 function up(){var y=window.scrollY+140,c='top';ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.offsetTop<=y)c=i});T.forEach(function(a){a.classList.toggle('on',a.dataset.s===c)})}
 window.addEventListener('scroll',up,{passive:true});up()})();
 </script>
